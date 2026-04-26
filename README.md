@@ -1,110 +1,144 @@
-# Distance Vector Routing — Mô Phỏng MATLAB
+# Mô Phỏng Định Tuyến Distance Vector (Distance Vector Routing)
 
-**ET4231 · Mạng Máy Tính · 2025-2 · Đề số 6**
-
-> Mô phỏng thuật toán **Distance Vector Routing** với Bellman-Ford phân tán,  
-> bao gồm **Count-to-Infinity**, **Split Horizon**, và **Poisoned Reverse**.
-
----
-
-## Nâng cấp so với phiên bản gốc
-
-| Hạng mục | Phiên bản gốc | Phiên bản nâng cấp |
-|---|---|---|
-| Kiến trúc | Script đơn | Modular: mỗi hàm một file `.m` |
-| Split Horizon | Chưa có | ✓ Có |
-| Poisoned Reverse | Chưa có | ✓ Có (đúng phía sender) |
-| Count-to-Infinity | Quan sát thủ công | ✓ Demo tự động + so sánh 3 mode |
-| Link Failure | Ngẫu nhiên | ✓ Thủ công + cập nhật state đúng |
-| Đồ thị | Plot cơ bản | Topology graph, Convergence chart, DV Heatmap |
-| Menu | Không | ✓ Menu tương tác đầy đủ |
-| Demo | Không | ✓ `demo_auto.m` — chạy không cần input |
-| Topology | 1 loại | 5 topology mẫu + custom |
-| Lịch sử DV | Không lưu | ✓ Lưu snapshot mỗi iter (history 3D) |
+**Môn học:** ET4231 – Mạng Máy Tính  
+**Học kỳ:** 2025-2  
+**Đề số:** 6  
+**Tên đề tài:** Lập trình mô phỏng mô hình định tuyến sử dụng Vector khoảng cách
 
 ---
 
-## Cài đặt & Chạy
+## Giới thiệu
 
-**Yêu cầu:** MATLAB R2016b+ (dùng `graph` object có sẵn)
+Chương trình mô phỏng thuật toán **Distance Vector Routing (DVR)** – một trong hai thuật toán định tuyến phân tán nền tảng trong mạng máy tính. Mỗi router chỉ biết thông tin cục bộ (chi phí đến láng giềng trực tiếp) và trao đổi bảng định tuyến với nhau để dần hội tụ về trạng thái tối ưu toàn mạng.
+
+Chương trình được viết bằng **MATLAB**, bao gồm:
+- Mô phỏng thuật toán Bellman-Ford phân tán
+- Mô phỏng hiện tượng **Count-to-Infinity**
+- Cơ chế chống Count-to-Infinity: **Split Horizon** và **Poisoned Reverse**
+- Mô phỏng **Link Failure** và quá trình phục hồi định tuyến
+- Visualization: topology graph, convergence chart, DV heatmap
+
+---
+
+## Cấu trúc thư mục
+
+```
+ET4231_2025-2_N7_D6/
+│
+├── Source/
+│   ├── main.m                  % Chương trình chính – menu tương tác
+│   ├── run_tests.m             % Chạy tự động tất cả test, sinh Result/ và Images/
+│   ├── demo_auto.m             % Demo nhanh không cần input
+│   │
+│   ├── dvr_init.m              % Khởi tạo bảng DV và Next-Hop
+│   ├── dvr_update.m            % Một bước Bellman-Ford phân tán
+│   ├── dvr_run.m               % Vòng lặp hội tụ, lưu lịch sử
+│   ├── dvr_get_path.m          % Truy vết đường đi ngắn nhất
+│   ├── dvr_print_table.m       % In bảng định tuyến
+│   ├── dvr_print_paths.m       % In tất cả shortest paths
+│   ├── dvr_visualize.m         % Vẽ topology mạng
+│   ├── dvr_plot_convergence.m  % Đồ thị quá trình hội tụ
+│   ├── dvr_plot_dv_heatmap.m   % Heatmap Distance Vector
+│   │
+│   ├── scenario_chain.m        % Topology chuỗi thẳng 3 node
+│   ├── scenario_diamond.m      % Topology hình thoi 4 node
+│   ├── scenario_mesh5.m        % Partial mesh 5 node
+│   ├── scenario_star.m         % Hình sao 5 node
+│   └── scenario_6node.m        % Mạng 6 node
+│
+├── Result/
+│   ├── CountToInfinity_WithDVupdate/
+│   ├── LessOneLinkFailure/
+│   ├── MultipleLinkFailure/
+│   ├── PoisonedReverse/
+│   └── SplitHorizon/
+│
+├── Images/
+│   ├── Distribution_FF.fig     % Normal (không dùng SH/PR)
+│   ├── Distribution_TF.fig     % Split Horizon
+│   └── Distribution_FT.fig     % Poisoned Reverse
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Hướng dẫn chạy
+
+**Yêu cầu:** MATLAB R2016b trở lên (không cần Toolbox bổ sung)
 
 ```matlab
-% Trong MATLAB, cd vào thư mục Source:
-cd path/to/DVR_Simulation/Source
-
-% Chạy menu tương tác:
+% Chạy menu tương tác
+cd 'đường_dẫn_đến/Source'
 main
 
-% Hoặc demo tự động (không cần input):
+% Chạy demo tự động
 demo_auto
-```
 
----
-
-## Cấu trúc file
-
-```
-Source/
-│
-├── main.m                  % Entry point – menu tương tác 5 chức năng
-│
-├── dvr_init.m              % Khởi tạo DV và NH từ ma trận chi phí
-├── dvr_update.m            % Một bước Bellman-Ford phân tán (+ SH/PR)
-├── dvr_run.m               % Vòng lặp đến hội tụ, lưu history 3D
-├── dvr_get_path.m          % Truy vết đường đi theo next-hop
-│
-├── dvr_print_table.m       % In bảng định tuyến ra Command Window
-├── dvr_print_paths.m       % In tất cả shortest paths
-├── dvr_visualize.m         % Vẽ topology (MATLAB graph object)
-├── dvr_plot_convergence.m  % Đồ thị cost theo iteration
-├── dvr_plot_dv_heatmap.m   % Heatmap DV qua các iteration
-│
-├── scenario_chain.m        % Topology chuỗi 3 node
-├── scenario_diamond.m      % Topology hình thoi 4 node
-├── scenario_mesh5.m        % Partial mesh 5 node
-├── scenario_star.m         % Hình sao 5 node
-├── scenario_6node.m        % Mạng 6 node
-│
-└── demo_auto.m             % Chạy tự động tất cả kịch bản
+% Sinh toàn bộ kết quả test
+run_tests
 ```
 
 ---
 
 ## Lý Thuyết
 
-### Distance Vector Routing
+### 1. Distance Vector Routing
 
-Mỗi router **không biết topology toàn mạng**. Chỉ biết:
-- Chi phí đến **láng giềng trực tiếp**  
-- **Distance Vector** nhận được từ láng giềng
-
-**Công thức Bellman-Ford:**
-```
-D_x(y) = min over v∈N(x) { cost(x,v) + D_v(y) }
-```
-
-### Count-to-Infinity
+Mỗi router duy trì một **Distance Vector** – bảng ước lượng chi phí tốt nhất đến tất cả các đích. Cập nhật theo công thức **Bellman-Ford**:
 
 ```
-Topology: 0─(1)─1─(1)─2   Link 1─2 đứt
-
-Trước: cost(0→2)=2, cost(1→2)=1
-Iter 1: 1 nghĩ "qua 0: 1+2=3"
-Iter 2: 0 nghĩ "qua 1: 1+3=4"
-Iter 3: 1 nghĩ "qua 0: 1+4=5"
-...→ ∞
+D_x(y) = min over v in N(x) { cost(x,v) + D_v(y) }
 ```
 
-### Split Horizon
-Router **không quảng bá** route ngược lại neighbor đã cung cấp route đó.
+H��i tụ khi không router nào thay đổi bảng sau một vòng trao đổi.
 
-### Poisoned Reverse
-Quảng bá route đó với **cost = ∞** — mạnh hơn Split Horizon, loại bỏ vòng 2-node.
+### 2. Count-to-Infinity
+
+```
+Topology: 0─(1)─1─(1)─2   Link 1─2 bị đứt
+
+Iter 1: Router 1 nghĩ "qua 0: 1+2=3"
+Iter 2: Router 0 nghĩ "qua 1: 1+3=4"
+Iter 3: Router 1 nghĩ "qua 0: 1+4=5"
+...→ cost tăng đến ∞
+```
+
+### 3. Split Horizon
+
+Router không quảng bá route ngược lại neighbor đã cung cấp route đó.
+
+### 4. Poisoned Reverse
+
+Quảng bá route đó với cost = ∞ – mạnh hơn Split Horizon, loại bỏ vòng lặp 2-node.
+
+### 5. So sánh DVR và Link State
+
+| Tiêu chí | Distance Vector | Link State |
+|---|---|---|
+| Thông tin router | Chỉ biết láng giềng | Biết toàn topology |
+| Thuật toán | Bellman-Ford | Dijkstra |
+| Hội tụ | Chậm hơn | Nhanh hơn |
+| Ví dụ thực tế | RIP | OSPF |
+
+---
+
+## Các kịch bản test
+
+| Thư mục | Mô tả |
+|---|---|
+| `CountToInfinity_WithDVupdate` | CTI trên 3 mode: Normal, Split Horizon, Poisoned Reverse |
+| `LessOneLinkFailure` | Ngắt 1 link, mạng tìm đường thay thế |
+| `MultipleLinkFailure` | Ngắt 2 link đồng thời |
+| `SplitHorizon` | So sánh Normal vs Split Horizon |
+| `PoisonedReverse` | So sánh Split Horizon vs Poisoned Reverse |
 
 ---
 
 ## Tài liệu tham khảo
 
-- Kurose & Ross — *Computer Networking: A Top-Down Approach* (8th ed.), Ch. 5
-- Tanenbaum — *Computer Networks* (5th ed.), Sec. 5.2  
-- RFC 2453 — RIP Version 2
+1. Kurose, J. F. & Ross, K. W. (2021). *Computer Networking: A Top-Down Approach* (8th ed.). Pearson.
+2. Tanenbaum, A. S. (2011). *Computer Networks* (5th ed.). Prentice Hall.
+3. RFC 2453 – *RIP Version 2*. IETF, 1998.
+4. Bellman, R. (1958). On a routing problem. *Quarterly of Applied Mathematics*, 16(1).
