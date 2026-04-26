@@ -92,7 +92,7 @@ Mỗi router duy trì một **Distance Vector** – bảng ước lượng chi p
 D_x(y) = min over v in N(x) { cost(x,v) + D_v(y) }
 ```
 
-H��i tụ khi không router nào thay đổi bảng sau một vòng trao đổi.
+Hội tụ khi không router nào thay đổi bảng sau một vòng trao đổi.
 
 ### 2. Count-to-Infinity
 
