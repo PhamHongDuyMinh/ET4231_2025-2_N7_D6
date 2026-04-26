@@ -1,0 +1,41 @@
+# ── MATLAB auto-save & backup ──────────────────────────────
+*.asv
+*.m~
+
+# ── MATLAB Compiler / deployment ───────────────────────────
+*.mex*
+*.mexw64
+*.mexw32
+*.mexa64
+*.mexmaci64
+*.ctf
+*.prj
+
+# ── Simulink ────────────────────────────────────────────────
+*.slx.autosave
+*.mdl.autosave
+slprj/
+sccprj/
+
+# ── MATLAB crash dumps ──────────────────────────────────────
+*.log
+matlab_crash_dump.*
+
+# ── Workspace & data files ──────────────────────────────────
+*.mat
+
+# ── OS files ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor configs ──────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── Không ignore các file .fig trong Images/  ──────────────
+# (các file .fig trong Images/ là kết quả mô phỏng, cần commit)
+# !Images/*.fig     ← bỏ comment dòng này nếu muốn track .fig
+
+# ── Giữ các thư mục rỗng trên Git ──────────────────────────
+!.gitkeep

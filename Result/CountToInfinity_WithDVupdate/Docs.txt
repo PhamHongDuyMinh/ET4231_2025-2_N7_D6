@@ -1,0 +1,13 @@
+CountToInfinity_WithDVupdate – Mo ta kich ban
+================================================
+
+Topology: chui thang 0-(1)-1-(1)-2
+Kich ban: sau khi mang hoi tu, link 1-2 bi dut.
+Quan sat hien tuong Count-to-Infinity o 3 mode:
+
+  Test1: Normal          – CTI xay ra, cost tang den INF
+  Test2: Split Horizon   – Giam CTI, hoi tu nhanh hon
+  Test3: Poisoned Reverse– Hoi tu nhanh nhat, loai bo vong 2 node
+
+Cong thuc Bellman-Ford:
+  D_x(y) = min_v { cost(x,v) + D_v(y) }

@@ -1,0 +1,23 @@
+Test1 – LessOneLinkFailure
+==================================================
+
+Mo ta: diamond 4-node, link 0-1 dut, Normal
+
+Phase 1 (truoc failure): hoi tu sau 2 iter
+Phase 2 (sau failure) : hoi tu lai sau 3 iter
+
+Bang dinh tuyen cuoi:
+  Router   Dest     Cost     NextHop 
+  ----------------------------------
+  0        1        6        2       
+  0        2        2        2       
+  0        3        3        2       
+  1        0        6        3       
+  1        2        4        3       
+  1        3        3        3       
+  2        0        2        0       
+  2        1        4        3       
+  2        3        1        3       
+  3        0        3        2       
+  3        1        3        1       
+  3        2        1        2       

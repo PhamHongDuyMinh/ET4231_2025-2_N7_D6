@@ -1,0 +1,8 @@
+PoisonedReverse – Mo ta kich ban
+==================================
+
+Co che: quang ba route voi cost=INF nguoc lai neighbor
+da cung cap route do. Manh hon Split Horizon.
+
+  Test1: chain, so sanh SH vs PR tren cung topology
+  Test2: mesh5, link 0-1 dut, Poisoned Reverse day du

@@ -1,0 +1,8 @@
+SplitHorizon – Mo ta kich ban
+================================
+
+Co che: router khong quang ba route nguoc lai neighbor
+da cung cap route do (tranh routing loop 2-node).
+
+  Test1: chain, so sanh Normal vs Split Horizon
+  Test2: diamond 4-node, link 0-1 dut, Split Horizon day du

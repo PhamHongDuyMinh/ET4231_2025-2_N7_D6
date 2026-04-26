@@ -1,0 +1,8 @@
+MultipleLinkFailure – Mo ta kich ban
+======================================
+
+Kich ban: xoa dong thoi 2 link sau khi mang hoi tu.
+Quan sat kha nang phuc hoi va rui ro phan manh mang.
+
+  Test1: mesh5,  dut link 0-1 va 2-4, mode Poisoned Reverse
+  Test2: 6-node, dut link 0-1 va 4-5, mode Poisoned Reverse

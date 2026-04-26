@@ -1,0 +1,22 @@
+Test1 - Count-to-Infinity - Mode: Normal
+================================================
+
+Topology: 0─(1)─1─(1)─2
+Link bi dut: 1─2
+
+Phase 1 (truoc failure):
+  Hoi tu sau: 2 iteration(s)
+
+Phase 2 (sau failure):
+  Hoi tu lai sau: 1 iteration(s)
+  cost(0->2) cuoi = Inf
+
+Bang dinh tuyen cuoi (sau failure):
+  Router | Dest | Cost | NextHop
+  ------   ----   ----   -------
+       0      1       1         1
+       0      2     INF         1
+       1      0       1         0
+       1      2     INF         -
+       2      0     INF         -
+       2      1     INF         -

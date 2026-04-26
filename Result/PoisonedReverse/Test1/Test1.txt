@@ -1,0 +1,6 @@
+PoisonedReverse Test1
+=====================
+
+Topology : chain topology
+Su kien  : link 1-2 dut
+Ghi chu  : So sanh Split Horizon vs Poisoned Reverse
